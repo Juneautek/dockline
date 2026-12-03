@@ -1,0 +1,194 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Anton", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-maritime: #0EA5E9;
+  --color-ink: rgba(3, 10, 20, 0.82);
+  --color-surface: rgba(6, 18, 34, 0.82);
+  --color-line: rgba(14, 165, 233, 0.25);
+  --color-muted: #94a3b8;
+}
+
+body {
+  background-color: #020813;
+  color: #e5e5e5;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  background-attachment: fixed;
+  background-position: center top;
+  /* Anton only ships one weight; faux bold smears its letters together. */
+  font-synthesis-weight: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-maritime);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ink);
+  border-left: 1px solid var(--color-line);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-line);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-muted);
+}
+
+/* Industrial Panel */
+.industrial-panel {
+  background: var(--color-surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-line);
+  transition: all 0.2s ease;
+}
+.industrial-panel-hover:hover {
+  border-color: var(--color-maritime);
+}
+
+/* Data Row */
+.data-row {
+  border-bottom: 1px solid var(--color-line);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.data-row:hover {
+  background: var(--color-surface);
+}
+
+/* Map Popup Override */
+.custom-popup .leaflet-popup-content-wrapper {
+  background: var(--color-surface);
+  color: #e5e5e5;
+  border: 1px solid var(--color-line);
+  border-radius: 0;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.custom-popup .leaflet-popup-tip {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-line);
+  border-right: 1px solid var(--color-line);
+}
+
+/* Brutalist Utilities */
+.brutal-border {
+  border: 1px solid var(--color-line);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.brutal-border-b {
+  border-bottom: 1px solid var(--color-line);
+}
+.brutal-border-r {
+  border-right: 1px solid var(--color-line);
+}
+.brutal-border-t {
+  border-top: 1px solid var(--color-line);
+}
+.brutal-border-y {
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+}
+
+/* Harbor beacon marker (Leaflet divIcon) */
+.harbor-pin span {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #e0f2fe 0 22%, var(--color-maritime) 24% 48%, rgba(14, 165, 233, 0.25) 50%);
+  border: 1px solid rgba(224, 242, 254, 0.7);
+  box-shadow: 0 0 10px rgba(14, 165, 233, 0.7);
+  transition: transform 0.15s ease;
+}
+.harbor-pin:hover span {
+  transform: scale(1.35);
+}
+.harbor-pin-selected span {
+  width: 30px;
+  height: 30px;
+  background: radial-gradient(circle, #ffffff 0 24%, var(--color-maritime) 26% 50%, rgba(14, 165, 233, 0.35) 52%);
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.95);
+}
+.harbor-pin-home span {
+  width: 26px;
+  height: 26px;
+  background: radial-gradient(circle, #fef3c7 0 24%, #f59e0b 26% 50%, rgba(245, 158, 11, 0.3) 52%);
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.8);
+}
+
+/* On touch screens, form controls under 16px make iOS Safari zoom the page on focus. */
+@media (pointer: coarse) {
+  input:not([type='checkbox']):not([type='radio']):not([type='file']):not([type='range']),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* Live vessel markers (AIS): an arrow pointing the way the boat is heading, or a dot when it is not moving. */
+.vessel-pin span {
+  display: block;
+  width: 16px;
+  height: 16px;
+  background: #22d3ee;
+  clip-path: polygon(50% 0, 100% 100%, 50% 72%, 0 100%);
+  filter: drop-shadow(0 0 3px rgba(34, 211, 238, 0.8));
+}
+.vessel-pin-still span {
+  width: 9px;
+  height: 9px;
+  margin: 3px;
+  border-radius: 9999px;
+  clip-path: none;
+  background: #f59e0b;
+  filter: none;
+}
+
+/* Map tools: numbered route waypoints, and the pin for a searched position. */
+.measure-pin span {
+  display: flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: 9999px;
+  background: #f59e0b; color: #0b1220; border: 2px solid #fff7ed;
+  font: 700 11px/1 'JetBrains Mono', monospace; cursor: grab;
+}
+.point-pin span {
+  display: block; width: 20px; height: 20px; transform: rotate(45deg);
+  border: 2px solid #fff; background: #ef4444; border-radius: 50% 50% 50% 0;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.7);
+}
+
+.harbor-pin-jobs { position: relative; }
+.harbor-pin-jobs b {
+  position: absolute; top: -9px; right: -9px; min-width: 16px; height: 16px; padding: 0 3px;
+  display: flex; align-items: center; justify-content: center; border-radius: 9999px;
+  background: #22c55e; color: #052e16; border: 1.5px solid #ecfdf5;
+  font: 700 9px/1 'JetBrains Mono', monospace;
+}
+
+/* Printing the settlement sheet: drop the site chrome and the dark background so only the sheet is on the page. */
+@media print {
+  html, body, #root, .min-h-screen { background: #fff !important; }
+  header, footer, [data-print="hide"], .fixed { display: none !important; }
+  main { padding-top: 0 !important; }
+}

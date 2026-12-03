@@ -1,0 +1,14 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Local data (database, uploads, backups): never commit
+data/
+
+# Local editor and agent settings
+.claude/

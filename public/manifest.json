@@ -1,0 +1,29 @@
+{
+  "name": "Dockline - Commercial Fishing Network",
+  "short_name": "Dockline",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#020813",
+  "theme_color": "#020813",
+  "description": "A free, open-source network for commercial fishermen and deckhands: harbor map, crew and job boards, community feed and regulations reference.",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

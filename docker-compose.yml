@@ -1,0 +1,20 @@
+services:
+  dockline:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"   # only the reverse proxy (Caddy, nginx) should reach it
+    environment:
+      TRUST_PROXY: "1"           # exactly one proxy sits in front
+      # Who runs this copy, shown on the Terms and Privacy pages (see DEPLOY.md).
+      # OPERATOR_NAME: "Your Name or Business"
+      # OPERATOR_EMAIL: "you@example.com"
+      # Email for account confirmation and password reset (see DEPLOY.md). Leave out to keep it off.
+      # APP_URL: "https://dockline.example.com"
+      # SMTP_URL: "smtps://user:pass@smtp.example.com:465"
+      # MAIL_FROM: "Dockline <no-reply@dockline.example.com>"
+    volumes:
+      - dockline-data:/data
+
+volumes:
+  dockline-data:

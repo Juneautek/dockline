@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dockline | Crew, Jobs and Harbors for Commercial Fishermen</title>
+    <meta name="description" content="A free, open-source network for commercial fishermen and deckhands: harbor map, crew and job boards, a community feed and a regulations reference." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Dockline" />
+    <meta property="og:title" content="Dockline: crew, jobs and harbors for commercial fishermen" />
+    <meta property="og:description" content="A free, open-source network for commercial fishermen and deckhands: harbor map, crew and job boards, a community feed and a regulations reference." />
+    <meta property="og:image" content="__APP_URL__/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#020813" />
+
+    <!-- Web App Manifest for Offshore Homescreen & PWA -->
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- Performance: Preconnect to Font & Tile CDNs -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://server.arcgisonline.com" />
+
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  </head>
+  <body class="bg-[#020813] text-neutral-100 min-h-screen">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
